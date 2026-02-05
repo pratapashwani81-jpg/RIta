@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michelle's Valentine</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #ffe0e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h1 {
+    color: #e60073;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px #ffb3c6;
+    z-index: 10;
+    position: relative;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+  }
+
+  #yes { background-color: #ff69b4; color: white; }
+  #no { background-color: #f0f0f0; color: black; position: absolute; z-index: 10; }
+
+  /* Hearts */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: red;
+    transform: rotate(-45deg);
+    animation: float 5s linear infinite;
+    pointer-events: none;
+  }
+  .heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: red;
+    border-radius: 50%;
+  }
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: 10px; top: 0; }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+    100% { transform: translateY(-800px) rotate(-45deg); opacity: 0; }
+  }
+
+  /* Pulsing background heart */
+  .bg-heart {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    left: 50%;
+    top: 50%;
+    background-color: rgba(255, 105, 180, 0.3);
+    transform: translate(-50%, -50%) rotate(-45deg);
+    border-radius: 50% 50% 0 0;
+    animation: pulse 2s infinite;
+    z-index: 0;
+  }
+  .bg-heart::before, .bg-heart::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: rgba(255, 105, 180, 0.3);
+    border-radius: 50%;
+  }
+  .bg-heart::before { top: -50px; left: 0; }
+  .bg-heart::after { top: 0; left: 50px; }
+
+  @keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1) rotate(-45deg); opacity: 0.3; }
+    50% { transform: translate(-50%, -50%) scale(1.2) rotate(-45deg); opacity: 0.5; }
+    100% { transform: translate(-50%, -50%) scale(1) rotate(-45deg); opacity: 0.3; }
+  }
+
+  /* Balloons */
+  .balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 60px;
+    background-color: red;
+    border-radius: 50% 50% 50% 50%;
+    opacity: 0.8;
+    animation: rise 8s linear infinite;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .balloon::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 30px;
+    background: #555;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  @keyframes rise { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-120vh) scale(1); } }
+
+  /* Roses */
+  .rose {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: url('https://i.ibb.co/jvK7KqG/rose.png') no-repeat center/contain;
+    bottom: -50px;
+    animation: riseRose 10s linear infinite;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  @keyframes riseRose { 0% { transform: translateY(0) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; } }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.8em; }
+    button { padding: 12px 25px; font-size: 1em; }
+    .balloon { width: 30px; height: 45px; }
+    .rose { width: 20px; height: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-heart"></div>
+<h1>I think, now its a good time to ask.....Rita, will you be my Valentine? 💖</h1>
+<button id="yes" onclick="yesClicked()">Yes!</button>
+<button id="no">No 😢</button>
+
+<script>
+const noBtn = document.getElementById('no');
+
+// No button dodges
+noBtn.addEventListener('mouseenter', () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+});
+
+// Yes clicked
+function yesClicked() {
+  document.body.innerHTML = `
+    <div class="bg-heart"></div>
+    <h1>Yay,Rita! 💖 You just made my day!</h1>
+    <p>Happy Valentine's Day! 🥰</p>
+  `;
+  createHearts(50);
+  createBalloons(20);
+  createRoses(15);
+}
+
+// Floating hearts
+function createHearts(num){
+  for(let i=0;i<num;i++){
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    heart.style.top=Math.random()*window.innerHeight+'px';
+    heart.style.animationDuration=(3+Math.random()*3)+'s';
+    heart.style.width=heart.style.height=(10+Math.random()*20)+'px';
+    document.body.appendChild(heart);
+  }
+}
+
+// Balloons
+function createBalloons(num){
+  const colors=['#ff4d6d','#ff69b4','#ffb3c6','#ff8080','#ff1a75'];
+  for(let i=0;i<num;i++){
+    const b=document.createElement('div');
+    b.className='balloon';
+    b.style.left=Math.random()*window.innerWidth+'px';
+    b.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+    b.style.animationDuration=(5+Math.random()*5)+'s';
+    b.addEventListener('click',()=>createPopHeart(b));
+    document.body.appendChild(b);
+  }
+}
+
+// Roses
+function createRoses(num){
+  for(let i=0;i<num;i++){
+    const r=document.createElement('div');
+    r.className='rose';
+    r.style.left=Math.random()*window.innerWidth+'px';
+    r.style.animationDuration=(7+Math.random()*5)+'s';
+    r.addEventListener('click',()=>createPopHeart(r));
+    document.body.appendChild(r);
+  }
+}
+
+// Pop heart on click/tap
+function createPopHeart(el){
+  const heart=document.createElement('div');
+  heart.className='heart';
+  const rect=el.getBoundingClientRect();
+  heart.style.left=(rect.left+rect.width/2)+'px';
+  heart.style.top=(rect.top+rect.height/2)+'px';
+  heart.style.width=heart.style.height='15px';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),2000);
+}
+
+// Initial hearts
+createHearts(20);
+
+// Hearts follow cursor
+document.addEventListener('mousemove',(e)=>{
+  const heart=document.createElement('div');
+  heart.className='heart';
+  heart.style.left=(e.clientX+(Math.random()*30-15))+'px';
+  heart.style.top=(e.clientY+(Math.random()*30-15))+'px';
+  heart.style.width=heart.style.height=(10+Math.random()*15)+'px';
+  heart.style.animationDuration=(2+Math.random()*2)+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),4000);
+});
+</script>
+</body>
+</html>
